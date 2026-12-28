@@ -89,31 +89,19 @@ const adaptableOptions: AdaptableOptions<WebFramework> = {
           ReportColumnScope: 'ScopeColumns',
           ReportRowScope: 'ExpressionRows',
           Scope: { ColumnIds: ['name', 'language', 'github_stars', 'license'] },
-          Query: { BooleanExpression: '[github_stars] > 50000' },
+          Expression: '[github_stars] > 50000',
         },
       ],
-    },
-    Schedule: {
       ReportSchedules: [
         {
           Name: 'Scheduled All Data Export',
-          ScheduleType: 'Report',
           ReportName: 'All Data',
           ReportFormat: 'CSV',
           ExportDestination: 'Download',
           Schedule: {
-            // Fires every 2 minutes for easy demo — set minute to next even minute
-            Hour: new Date().getHours(),
-            Minute: Math.ceil((new Date().getMinutes() + 2) / 2) * 2,
-            DaysOfWeek: [
-              'Monday',
-              'Tuesday',
-              'Wednesday',
-              'Thursday',
-              'Friday',
-              'Saturday',
-              'Sunday',
-            ],
+            IsOneOff: false,
+            // Fires every 2 minutes for easy demo
+            CronExpression: '*/2 * * * *',
           },
         },
       ],

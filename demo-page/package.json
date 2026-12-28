@@ -9,13 +9,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@adaptabletools/adaptable-react-aggrid": "^22.0.0-canary.13",
-    "ag-grid-enterprise": "^35.0.1",
-    "ag-grid-react": "^35.0.1",
+    "@adaptabletools/adaptable-react-aggrid": "~24.1.0",
+    "ag-grid-enterprise": "~36.3.0",
+    "ag-grid-react": "~36.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.0",
